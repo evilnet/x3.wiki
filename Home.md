@@ -15,4 +15,4 @@ Additionally:
 
 We do not provide tarball releases, users are encouraged to clone the git repository.
 
-You can find [Install instructions](x3-install) here in the wiki or in the file named INSTALL in the source tree.
+You can find [Install instructions](wiki/x3-install) here in the wiki or in the file named INSTALL in the source tree.
