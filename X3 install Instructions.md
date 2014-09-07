@@ -156,5 +156,5 @@ Available Modules:
 
 --------------
 Help guide originally created for srvx by: Jedi (jedi@turboflux.net)
-Adapted to X3 by Rubin
-Additional information added by Andromeda
+Adapted to X3 by Rubin.
+Additional information added by Andromeda.
