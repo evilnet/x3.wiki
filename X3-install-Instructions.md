@@ -142,7 +142,6 @@ The above line will install X3's core directory to /home/username/x3 (prefix) an
 enable the modules helpserv, memoserv, and snoop.
 
 Available Modules:
-=================
    * blacklist - DNSBL module
    * helpserv - Help service module
    * memoserv - Memo/messenger service module
