@@ -1,5 +1,62 @@
 # The X3 Frequently Asked Questions
 
+## How do I set up X3?
+Follow the setup guide (TODO: LINK HERE). 
+
+Read the README and INSTALL files, especially INSTALL.
+
+## How do I set up my IRC server so X3 talks to it?
+
+add a connect block for X3 in ircd.conf and point to that at the top of x3.conf. You'll also
+need a UWORLD block etc.
+
+## I get "You must first authenticate with NickServ", help!
+
+To register an account, /msg NickServ@services.example.com
+register YourName Password.  You must be a global IRC operator to
+register the first account; X3 gives the first account "root" level
+(1000) access.  To log in afterwards, use the "auth" command instead
+of "register".
+
+## I do not like having to type "/msg NickServ@services.example.com"
+for all of my commands.  How can I change that?
+
+If you want to disable that for the auth command, use "/msg OpServ
+modcmd NickServ.auth flags -qualified".  However, that is a BAD idea:
+if you have an auto-perform to log in, and you connect to some other
+IRC network, you will send your password to whoever or whatever is
+named NickServ on that network.
+
+You can also use alias blocks in ircd.conf to allow compatible clients to type /nickserv as an alias to /msg nickserv@services.example.com
+
+## How do I restrict all users from registering channels?
+
+/msg opserv modcmd ChanServ.register flags +helping
+This will allow only network staff to register channels.  For IRC
+operators and network helpers (users with account flag +H), security
+override can be enabled by sending "/msg ChanServ god on".  For 
+support helpers (users with account flag +h), security override is
+enabled when the user is in the configured support channel.
+
+## How do I enable HelpServ?
+When you run the "configure" script, you must enable the helpserv
+module; for example, "./configure --enable-modules=helpserv".  After
+you compile and start X3 with that option, "/msg OpServ bind OpServ
+helpserv *helpserv.helpserv".  After that, you can use "/msg OpServ
+helpserv help" and "/msg OpServ helpserv register"; the "helpserv"
+command acts as a gateway into the HelpServ system.  Read the top of the mod-helpserv.c file for more details.
+
+## How do I enable MemoServ?
+When you run the "configure" script, you must enable the MemoServ
+module; for example, "./configure --enable-modules=memoserv".  Then
+see the comment near the start of src/mod-memoserv.c for configuration
+options.
+
+## What about both modules together?
+
+Seperate modules in the --enable-modules argument with a comma (,). 
+  --enable-modules=memoserv,helpserv
+
 ## Can users set their own fake hosts? authserv's oset fakehost command requires oper access?
 
 Fakehost is a feature designed to be used by network administrators/opers. Because it allows freeform setting of hosts, allowing users to use it would be dangerous and silly.  At this time, X3 does not have a 'hostserv' feature for users to choose from a list of fake host names. Such a thing could be created as a module but does not exist (yet?)
