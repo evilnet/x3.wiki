@@ -18,8 +18,7 @@ register the first account; X3 gives the first account "root" level
 (1000) access.  To log in afterwards, use the "auth" command instead
 of "register".
 
-## I do not like having to type "/msg NickServ@services.example.com"
-for all of my commands.  How can I change that?
+## I do not like having to type "/msg NickServ@services.example.com" for all of my commands.  How can I change that?
 
 If you want to disable that for the auth command, use "/msg OpServ
 modcmd NickServ.auth flags -qualified".  However, that is a BAD idea:
