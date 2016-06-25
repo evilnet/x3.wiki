@@ -16,6 +16,7 @@ Now confirm that this worked: Open src/Makefile and searh for "-O2" (thats capit
 
 Then compile and install X3:
 `$ make clean`
+
 `$ make install`
 
 Now your version of X3 is re-compiled without all the magical changes by the C compiler that make following allong with code execution hard. Now we run X3 in the gdb debugger:
@@ -35,6 +36,7 @@ And finally, run X3 inside gdb
 Now just do whatever it is you normally do to cause the crash. Instead of crashing, gdb will tell you about the prompt, and let you examine what happened. X3 wont even split from your network until you tell gdb to continue.
 
 `Program received signal SIGSEG, Segmentation Fault`
+
 followed by a bunch of other information. Now is the magic: Give the command:
 `(gdb) bt full`
 
