@@ -1,4 +1,5 @@
-# To debug a crash, we need a good stack trace from a debugger. There are several obstacles to this which need worked around:
+# To debug a crash, we need a good stack trace from a debugger. 
+There are several obstacles to this which need worked around:
 
 Open a bash shell, and go to the X3 source directory (Where you run ./configure from)
 
